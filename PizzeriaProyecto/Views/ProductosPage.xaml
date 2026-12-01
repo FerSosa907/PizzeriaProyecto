@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="PizzeriaProyecto.Views.ProductosPage"
+    Title="Productos">
+
+    <Grid Padding="20"
+          RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,*"
+          RowSpacing="10">
+
+        <Label Grid.Row="0"
+               Text="Administracion de productos"
+               FontSize="24"
+               FontAttributes="Bold"/>
+
+        <Entry Grid.Row="1"
+               Placeholder="Nombre del producto"
+               Text="{Binding Nombre}"
+               MaxLength="100"/>
+
+        <Entry Grid.Row="2"
+               Placeholder="Precio"
+               Keyboard="Numeric"
+               Text="{Binding Precio}"/>
+
+        <Picker Grid.Row="3"
+                Title="Tipo de producto"
+                ItemsSource="{Binding Tipos}"
+                SelectedItem="{Binding Tipo}"/>
+
+        <HorizontalStackLayout Grid.Row="4"
+                               Spacing="10">
+
+            <Button Text="Guardar"
+                    Command="{Binding GuardarCommand}"/>
+
+            <Button Text="Actualizar"
+                    Command="{Binding ActualizarCommand}"/>
+
+            <Button Text="Eliminar"
+                    Command="{Binding EliminarCommand}"/>
+
+            <Button Text="Limpiar"
+                    Command="{Binding LimpiarCommand}"/>
+
+        </HorizontalStackLayout>
+
+        <Grid Grid.Row="5"
+              ColumnDefinitions="2*,*,*"
+              Padding="10">
+
+            <Label Text="Nombre"
+                   FontAttributes="Bold"/>
+
+            <Label Grid.Column="1"
+                   Text="Precio"
+                   FontAttributes="Bold"/>
+
+            <Label Grid.Column="2"
+                   Text="Tipo"
+                   FontAttributes="Bold"/>
+
+        </Grid>
+
+        <CollectionView Grid.Row="6"
+                        ItemsSource="{Binding Productos}"
+                        SelectedItem="{Binding ProductoSeleccionado}"
+                        SelectionMode="Single">
+
+            <CollectionView.EmptyView>
+                <Label Text="No hay productos registrados"
+                       HorizontalOptions="Center"/>
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+
+                    <VerticalStackLayout>
+
+                        <Grid ColumnDefinitions="2*,*,*"
+                              Padding="10">
+
+                            <Label Text="{Binding Nombre}"/>
+
+                            <Label Grid.Column="1"
+                                   Text="{Binding Precio, StringFormat='${0:F2}'}"/>
+
+                            <Label Grid.Column="2"
+                                   Text="{Binding Tipo}"/>
+
+                        </Grid>
+
+                        <BoxView HeightRequest="1"
+                                 Color="LightGray"/>
+
+                    </VerticalStackLayout>
+
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
+
+    </Grid>
+
+</ContentPage>

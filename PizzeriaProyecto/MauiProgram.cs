@@ -3,6 +3,8 @@ using Microsoft.EntityFrameworkCore;
 using PizzeriaProyecto.Data;
 using PizzeriaProyecto.Interfaces;
 using PizzeriaProyecto.Repositories;
+using PizzeriaProyecto.ViewModels;
+using PizzeriaProyecto.Views;
 
 namespace PizzeriaProyecto
 {
@@ -32,6 +34,10 @@ namespace PizzeriaProyecto
 
             builder.Services.AddTransient(
                 typeof(IRepositorio<>),typeof(Repositorio<>));
+
+            builder.Services.AddTransient<ProductoViewModel>();
+
+            builder.Services.AddTransient<ProductosPage>();
 
             return builder.Build();
         }
