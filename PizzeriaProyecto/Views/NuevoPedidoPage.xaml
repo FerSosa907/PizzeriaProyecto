@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="PizzeriaProyecto.Views.NuevoPedidoPage"
+    Title="Nuevo pedido">
+
+    <Grid Padding="20"
+          RowDefinitions="Auto,Auto,Auto,Auto,Auto,*,Auto,Auto"
+          RowSpacing="10">
+
+        <Label Grid.Row="0"
+               Text="Registrar pedido"
+               FontSize="24"
+               FontAttributes="Bold"/>
+
+        <Entry Grid.Row="1"
+               Placeholder="Nombre del cliente"
+               Text="{Binding NombreCliente}"
+               MaxLength="100"/>
+
+        <Picker Grid.Row="2"
+                Title="Selecciona un producto"
+                ItemsSource="{Binding Productos}"
+                ItemDisplayBinding="{Binding Nombre}"
+                SelectedItem="{Binding ProductoSeleccionado}"/>
+
+        <Grid Grid.Row="3"
+              ColumnDefinitions="*,*"
+              ColumnSpacing="10">
+
+            <Entry Placeholder="Cantidad"
+                   Keyboard="Numeric"
+                   Text="{Binding Cantidad}"/>
+
+            <Button Grid.Column="1"
+                    Text="Agregar producto"
+                    Command="{Binding AgregarCommand}"/>
+
+        </Grid>
+
+        <Grid Grid.Row="4"
+              ColumnDefinitions="3*,*,*,Auto"
+              Padding="10">
+
+            <Label Text="Producto"
+                   FontAttributes="Bold"/>
+
+            <Label Grid.Column="1"
+                   Text="Cantidad"
+                   FontAttributes="Bold"/>
+
+            <Label Grid.Column="2"
+                   Text="Subtotal"
+                   FontAttributes="Bold"/>
+
+        </Grid>
+
+        <CollectionView Grid.Row="5"
+                        ItemsSource="{Binding Detalles}">
+
+            <CollectionView.EmptyView>
+                <Label Text="No hay productos en el pedido"
+                       HorizontalOptions="Center"/>
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemTemplate>
+
+                <DataTemplate>
+
+                    <VerticalStackLayout>
+
+                        <Grid ColumnDefinitions="3*,*,*,Auto"
+                              ColumnSpacing="5"
+                              Padding="10">
+
+                            <Label Text="{Binding Nombre}"
+                                   VerticalOptions="Center"/>
+
+                            <Label Grid.Column="1"
+                                   Text="{Binding Cantidad}"
+                                   VerticalOptions="Center"/>
+
+                            <Label Grid.Column="2"
+                                   Text="{Binding Subtotal, StringFormat='${0:F2}'}"
+                                   VerticalOptions="Center"/>
+
+                            <Button Grid.Column="3"
+                                    Text="Quitar"
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.QuitarCommand}"
+                                    CommandParameter="{Binding .}"/>
+
+                        </Grid>
+
+                        <BoxView HeightRequest="1"
+                                 Color="LightGray"/>
+
+                    </VerticalStackLayout>
+
+                </DataTemplate>
+
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
+
+        <Label Grid.Row="6"
+               Text="{Binding Total, StringFormat='Total: ${0:F2}'}"
+               FontSize="22"
+               FontAttributes="Bold"
+               HorizontalOptions="End"/>
+
+        <Grid Grid.Row="7"
+              ColumnDefinitions="*,*"
+              ColumnSpacing="10">
+
+            <Button Text="Registrar pedido"
+                    Command="{Binding RegistrarCommand}"/>
+
+            <Button Grid.Column="1"
+                    Text="Limpiar"
+                    Command="{Binding LimpiarCommand}"/>
+
+        </Grid>
+
+    </Grid>
+
+</ContentPage>

@@ -6,6 +6,8 @@ namespace PizzeriaProyecto.Models;
 
 public abstract class ProductoBase
 {
+    public int IdProducto { get; set; }
+
     public string Nombre { get; set; } = string.Empty;
 
     public decimal Precio { get; set; }
