@@ -1,4 +1,8 @@
 ﻿using Microsoft.Extensions.Logging;
+using Microsoft.EntityFrameworkCore;
+using PizzeriaProyecto.Data;
+using PizzeriaProyecto.Interfaces;
+using PizzeriaProyecto.Repositories;
 
 namespace PizzeriaProyecto
 {
@@ -17,7 +21,17 @@ namespace PizzeriaProyecto
 
 #if DEBUG
     		builder.Logging.AddDebug();
+
 #endif
+            string conexion = @"Server=FERS907\MSSQLSERVER03;Database=PizzeriaBD;Trusted_Connection=True;TrustServerCertificate=True;";
+
+            builder.Services.AddDbContextFactory<PizzeriaBdContext>(options =>
+            {
+                options.UseSqlServer(conexion);
+            });
+
+            builder.Services.AddTransient(
+                typeof(IRepositorio<>),typeof(Repositorio<>));
 
             return builder.Build();
         }
