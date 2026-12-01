@@ -1,3 +1,5 @@
 <Solution>
-  <Project Path="PizzeriaProyecto/PizzeriaProyecto.csproj" />
+  <Project Path="PizzeriaProyecto/PizzeriaProyecto.csproj">
+    <Deploy Solution="Debug|*" />
+  </Project>
 </Solution>
