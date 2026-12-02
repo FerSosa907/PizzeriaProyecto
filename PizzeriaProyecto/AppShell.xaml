@@ -25,6 +25,11 @@
             ContentTemplate="{DataTemplate views:PedidosPage}"
             Route="Pedidos"/>
 
+        <ShellContent
+            Title="Historial"
+            ContentTemplate="{DataTemplate views:HistorialPage}"
+            Route="Historial"/>
+
     </TabBar>
 
 </Shell>

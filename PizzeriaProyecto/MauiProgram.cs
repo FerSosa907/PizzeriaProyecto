@@ -54,6 +54,13 @@ namespace PizzeriaProyecto
             builder.Services.AddTransient<PedidosPage>();
 
 
+            builder.Services.AddTransient<HistorialViewModel>();
+            builder.Services.AddTransient<HistorialPage>();
+
+            builder.Services.AddTransient<DetallePedidoViewModel>();
+            builder.Services.AddTransient<DetallePedidoPage>();
+
+
             return builder.Build();
         }
     }

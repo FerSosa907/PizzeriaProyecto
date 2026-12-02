@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="PizzeriaProyecto.Views.DetallePedidoPage"
+    Title="Detalle del pedido">
+
+    <Grid Padding="20"
+          RowDefinitions="Auto,Auto,Auto,Auto,Auto,*,Auto"
+          RowSpacing="10">
+
+        <Label Grid.Row="0"
+               Text="{Binding Pedido.IdPedido,
+               StringFormat='Pedido #{0}'}"
+               FontSize="24"
+               FontAttributes="Bold"/>
+
+        <Label Grid.Row="1"
+               Text="{Binding Pedido.NombreCliente,
+               StringFormat='Cliente: {0}'}"/>
+
+        <Label Grid.Row="2"
+               Text="{Binding Pedido.FechaPedido,
+               StringFormat='Fecha: {0:dd/MM/yyyy HH:mm}'}"/>
+
+        <Label Grid.Row="3"
+               Text="{Binding Pedido.Estado,
+               StringFormat='Estado: {0}'}"/>
+
+        <Grid Grid.Row="4"
+              ColumnDefinitions="2*,*,*,*"
+              Padding="10">
+
+            <Label Text="Producto"
+                   FontAttributes="Bold"/>
+
+            <Label Grid.Column="1"
+                   Text="Cantidad"
+                   FontAttributes="Bold"/>
+
+            <Label Grid.Column="2"
+                   Text="Precio"
+                   FontAttributes="Bold"/>
+
+            <Label Grid.Column="3"
+                   Text="Subtotal"
+                   FontAttributes="Bold"/>
+
+        </Grid>
+
+        <CollectionView Grid.Row="5"
+                        ItemsSource="{Binding Detalles}">
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+
+                    <VerticalStackLayout>
+
+                        <Grid ColumnDefinitions="2*,*,*,*"
+                              Padding="10">
+
+                            <Label Text="{Binding Nombre}"/>
+
+                            <Label Grid.Column="1"
+                                   Text="{Binding Cantidad}"/>
+
+                            <Label Grid.Column="2"
+                                   Text="{Binding PrecioUnitario,
+                                   StringFormat='${0:F2}'}"/>
+
+                            <Label Grid.Column="3"
+                                   Text="{Binding Subtotal,
+                                   StringFormat='${0:F2}'}"/>
+
+                        </Grid>
+
+                        <BoxView HeightRequest="1"
+                                 Color="LightGray"/>
+
+                    </VerticalStackLayout>
+
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
+
+        <Label Grid.Row="6"
+               Text="{Binding Pedido.Total,
+               StringFormat='Total: ${0:F2}'}"
+               FontSize="22"
+               FontAttributes="Bold"
+               HorizontalOptions="End"/>
+
+    </Grid>
+
+</ContentPage>

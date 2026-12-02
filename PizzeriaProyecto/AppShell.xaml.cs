@@ -1,10 +1,15 @@
-﻿namespace PizzeriaProyecto
+﻿using PizzeriaProyecto.Views;
+
+namespace PizzeriaProyecto;
+
+public partial class AppShell : Shell
 {
-    public partial class AppShell : Shell
+    public AppShell()
     {
-        public AppShell()
-        {
-            InitializeComponent();
-        }
+        InitializeComponent();
+
+        Routing.RegisterRoute(
+            "DetallePedido",
+            typeof(DetallePedidoPage));
     }
 }
