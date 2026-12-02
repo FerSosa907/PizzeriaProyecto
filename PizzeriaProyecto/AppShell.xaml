@@ -20,6 +20,11 @@
             ContentTemplate="{DataTemplate views:NuevoPedidoPage}"
             Route="NuevoPedido"/>
 
+        <ShellContent
+            Title="Pedidos"
+            ContentTemplate="{DataTemplate views:PedidosPage}"
+            Route="Pedidos"/>
+
     </TabBar>
 
 </Shell>

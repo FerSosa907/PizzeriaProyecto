@@ -1,8 +1,9 @@
-﻿using Microsoft.Extensions.Logging;
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging;
 using PizzeriaProyecto.Data;
 using PizzeriaProyecto.Interfaces;
 using PizzeriaProyecto.Repositories;
+using PizzeriaProyecto.Services;
 using PizzeriaProyecto.ViewModels;
 using PizzeriaProyecto.Views;
 
@@ -39,9 +40,19 @@ namespace PizzeriaProyecto
 
             builder.Services.AddTransient<ProductosPage>();
 
+
             builder.Services.AddTransient<NuevoPedidoViewModel>();
 
             builder.Services.AddTransient<NuevoPedidoPage>();
+
+
+            builder.Services.AddSingleton<IPreparacionService, PreparacionService>();
+
+
+            builder.Services.AddSingleton<PedidosViewModel>();
+
+            builder.Services.AddTransient<PedidosPage>();
+
 
             return builder.Build();
         }

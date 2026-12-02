@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="PizzeriaProyecto.Views.PedidosPage"
+    Title="Pedidos">
+
+    <Grid Padding="20"
+          RowDefinitions="Auto,Auto,Auto,*"
+          RowSpacing="10">
+
+        <Label Grid.Row="0"
+               Text="Pedidos activos"
+               FontSize="24"
+               FontAttributes="Bold"/>
+
+        <Label Grid.Row="1"
+               Text="{Binding PedidosEnPreparacion,
+               StringFormat='Pedidos en preparacion: {0}'}"
+               FontSize="16"/>
+
+        <Button Grid.Row="2"
+                Text="Actualizar"
+                Command="{Binding ActualizarCommand}"
+                HorizontalOptions="Start"/>
+
+        <CollectionView Grid.Row="3"
+                        ItemsSource="{Binding Pedidos}">
+
+            <CollectionView.EmptyView>
+
+                <Label Text="No hay pedidos activos"
+                       HorizontalOptions="Center"/>
+
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemTemplate>
+
+                <DataTemplate>
+
+                    <VerticalStackLayout Padding="10"
+                                         Spacing="8">
+
+                        <Label Text="{Binding IdPedido,
+                               StringFormat='Pedido #{0}'}"
+                               FontSize="18"
+                               FontAttributes="Bold"/>
+
+                        <Label Text="{Binding NombreCliente,
+                               StringFormat='Cliente: {0}'}"/>
+
+                        <Label Text="{Binding Total,
+                               StringFormat='Total: ${0:F2}'}"/>
+
+                        <Label Text="{Binding Estado,
+                               StringFormat='Estado: {0}'}"/>
+
+                        <ProgressBar Progress="{Binding Progreso}"/>
+
+                        <Label Text="{Binding Porcentaje}"
+                               HorizontalOptions="End"/>
+
+                        <HorizontalStackLayout Spacing="10">
+
+                            <Button Text="Iniciar"
+                                    IsVisible="{Binding PuedeIniciar}"
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}},
+                                    Path=BindingContext.IniciarCommand}"
+                                    CommandParameter="{Binding .}"/>
+
+                            <Button Text="Cancelar"
+                                    IsVisible="{Binding PuedeCancelar}"
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}},
+                                    Path=BindingContext.CancelarCommand}"
+                                    CommandParameter="{Binding .}"/>
+
+                            <Button Text="Entregar"
+                                    IsVisible="{Binding PuedeEntregar}"
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}},
+                                    Path=BindingContext.EntregarCommand}"
+                                    CommandParameter="{Binding .}"/>
+
+                        </HorizontalStackLayout>
+
+                        <BoxView HeightRequest="1"
+                                 Color="LightGray"/>
+
+                    </VerticalStackLayout>
+
+                </DataTemplate>
+
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
+
+    </Grid>
+
+</ContentPage>
